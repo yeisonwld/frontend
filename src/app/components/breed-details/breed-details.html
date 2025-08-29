@@ -1,0 +1,125 @@
+<div class="container">
+  <!-- Loading indicator -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-2">Cargando detalles de la raza...</p>
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="error" class="alert alert-danger" role="alert">
+    {{ error }}
+    <button class="btn btn-outline-primary mt-3" (click)="goBack()">Volver al catálogo</button>
+  </div>
+
+  <!-- Breed details -->
+  <div *ngIf="!loading && !error && breed" class="row">
+    <div class="col-12 mb-4">
+      <button class="btn btn-outline-primary" (click)="goBack()">
+        &laquo; Volver al catálogo
+      </button>
+    </div>
+
+    <div class="col-md-6">
+      <h1>{{ breed.name }}</h1>
+      <p class="lead">{{ breed.description }}</p>
+      
+      <div class="mb-4">
+        <h3>Características</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <ul class="list-group">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Origen
+                <span class="badge bg-primary rounded-pill">{{ breed.origin }}</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Temperamento
+                <span class="badge bg-primary rounded-pill">{{ breed.temperament }}</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Esperanza de vida
+                <span class="badge bg-primary rounded-pill">{{ breed.life_span }} años</span>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-group">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Adaptabilidad
+                <span class="badge bg-info rounded-pill">{{ breed.adaptability }}/5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Nivel de afecto
+                <span class="badge bg-info rounded-pill">{{ breed.affection_level }}/5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Inteligencia
+                <span class="badge bg-info rounded-pill">{{ breed.intelligence }}/5</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h3>Más información</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <ul class="list-group">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Amigable con niños
+                <span class="badge bg-success rounded-pill">{{ breed.child_friendly }}/5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Amigable con perros
+                <span class="badge bg-success rounded-pill">{{ breed.dog_friendly }}/5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Nivel de energía
+                <span class="badge bg-success rounded-pill">{{ breed.energy_level }}/5</span>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-group">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Aseo
+                <span class="badge bg-warning rounded-pill">{{ breed.grooming }}/5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Problemas de salud
+                <span class="badge bg-danger rounded-pill">{{ breed.health_issues }}/5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Vocalización
+                <span class="badge bg-primary rounded-pill">{{ breed.vocalisation }}/5</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="breed.wikipedia_url" class="mb-4">
+        <a [href]="breed.wikipedia_url" target="_blank" class="btn btn-outline-info">
+          Ver en Wikipedia
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <h3>Imágenes</h3>
+      <div *ngIf="images.length === 0" class="alert alert-info">
+        No hay imágenes disponibles para esta raza.
+      </div>
+      <div *ngIf="images.length > 0" class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col" *ngFor="let image of images">
+          <div class="card h-100">
+            <img [src]="image.url" class="card-img-top" [alt]="breed.name">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
